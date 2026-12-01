@@ -40,7 +40,10 @@
                     "variant": {
                       "type": "object",
                       "required": ["arch"],
-                      "properties": {"arch": {"enum": ["any", "x64", "x86"]}},
+                      "properties": {
+                        "arch": {"enum": ["any", "x64", "x86", "arm64"]},
+                        "platform": {"enum": ["any", "windows", "macos", "linux"]}
+                      },
                       "additionalProperties": false
                     },
                     "manifestVersion": {"const": 2},
