@@ -9,13 +9,13 @@
     "schemaVersion": {"const": 1},
     "target": {
       "oneOf": [
-        {"type": "string"},
+        {"type": "string", "minLength": 1, "description": "Build target: host-platform-arch, platform-arch or Windows architecture shorthand; validated by normalizeTarget."},
         {
           "type": "object",
           "properties": {
-            "host": {"type": "string"},
-            "platform": {"type": "string"},
-            "arch": {"type": "string"}
+            "host": {"type": "string", "minLength": 1, "description": "Illustrator, Photoshop, InDesign, aftereffects, Bridge, InCopy or extendscript; case-insensitive."},
+            "platform": {"type": "string", "minLength": 1, "description": "win/windows, mac/macos/darwin or linux."},
+            "arch": {"type": "string", "minLength": 1, "description": "x86/ia32/i386, x64/amd64/x86_64, arm64/aarch64."}
           },
           "additionalProperties": false
         }
@@ -34,13 +34,13 @@
           "use": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
           "target": {
             "oneOf": [
-              {"type": "string"},
+              {"type": "string", "minLength": 1, "description": "Build target override, same grammar as project target."},
               {
                 "type": "object",
                 "properties": {
-                  "host": {"type": "string"},
-                  "platform": {"type": "string"},
-                  "arch": {"type": "string"}
+                  "host": {"type": "string", "minLength": 1},
+                  "platform": {"type": "string", "minLength": 1},
+                  "arch": {"type": "string", "minLength": 1}
                 },
                 "additionalProperties": false
               }

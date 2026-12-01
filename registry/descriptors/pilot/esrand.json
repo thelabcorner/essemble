@@ -1,0 +1,99 @@
+{
+  "origin": {
+    "kind": "transition-candidate",
+    "owner": "esrand",
+    "reason": "T09 schema pilot derived from pinned component package and README plus legacy catalog; owner approval pending",
+    "expires": "Before T11 metadata promotion"
+  },
+  "revision": "d205c95e682f41599e2793998af1e29895158c4d",
+  "descriptor": {
+    "schemaVersion": 1,
+    "id": "esrand",
+    "displayName": "ESRAND",
+    "aliases": [
+      "es-rand"
+    ],
+    "kind": "runtime-primitive",
+    "status": "stable",
+    "source": {
+      "url": "https://github.com/thelabcorner/es-rand.git"
+    },
+    "identity": {
+      "packageName": "esrand",
+      "version": "0.2.0",
+      "namespaces": [
+        "ESRAND"
+      ]
+    },
+    "capabilities": [
+      "random",
+      "sampling"
+    ],
+    "dependencies": {
+      "runtime": [],
+      "build": [
+        "estc"
+      ],
+      "compose": [
+        "espack"
+      ],
+      "native": [],
+      "optionalRuntime": [],
+      "validation": [],
+      "benchmark": [
+        "estimer"
+      ],
+      "prototype": [],
+      "integration": []
+    },
+    "capabilityRefs": [],
+    "artifacts": [
+      {
+        "kind": "espack-manifest",
+        "name": "ESRAND.manifest.json",
+        "releaseVersion": "0.2.0",
+        "manifestVersion": 2,
+        "variant": {
+          "arch": "any"
+        }
+      }
+    ],
+    "verification": {
+      "static": [
+        "ci:static"
+      ],
+      "engine": [
+        "verify:engine"
+      ],
+      "benchmark": [
+        "benchmark"
+      ],
+      "native": []
+    },
+    "compatibility": {
+      "evidencePath": "README.md"
+    },
+    "license": {
+      "spdx": "GPL-3.0-or-later",
+      "noticePath": "LICENSE"
+    },
+    "evidence": [
+      {
+        "path": "package.json",
+        "sha256": "7b97b40a01dd5f94dad4a5a4310cb38b8917e514926bc40cd99e5c25a657d52a"
+      },
+      {
+        "path": "README.md",
+        "sha256": "9e3f61252f797793efb4ee0178fda2bfff55348c9171070baa66015ffdfbe86c"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      },
+      {
+        "path": "tooling/release-manifest.mjs",
+        "sha256": "0520999befd8cc1e8a93127aad1a9906aadca46fc10c2d8ed7e814de168ac175"
+      }
+    ]
+  }
+}

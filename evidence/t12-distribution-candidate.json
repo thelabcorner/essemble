@@ -1,0 +1,908 @@
+{
+  "schemaVersion": 1,
+  "authority": "candidate-only",
+  "sourceLockSha256": "798df6ee3ed463cc5b835a7b42d5de485e5af7a5c06bda5d9262455366b32dcd",
+  "packMode": "source-checkout-npm-dry-run-no-scripts",
+  "umbrella": {
+    "name": "essemble",
+    "version": "0.2.0",
+    "private": true,
+    "license": {
+      "kind": "missing",
+      "fullText": false,
+      "abbreviated": false,
+      "bytes": 0,
+      "sha256": null,
+      "declared": null,
+      "matchesDeclaration": true,
+      "reason": "No root license file"
+    },
+    "holds": [
+      "full-license-text-unavailable"
+    ],
+    "reviews": [
+      "owner-license-selection-required",
+      "npm-publication-approval-required",
+      "private-package-distribution-policy"
+    ],
+    "pack": {
+      "fileCount": 44,
+      "containsLicense": false,
+      "containsPackageJson": true,
+      "suspicious": [],
+      "pathsSha256": "5b2995e92c8ed17394b673ab81dbaddda8471b238e17d9d0e0c9a7594d08dc5c",
+      "missingRootLicenseFromPackage": false
+    }
+  },
+  "summary": {
+    "components": 22,
+    "gitBacked": 21,
+    "verifiedGitPins": 21,
+    "cleanGitPins": 21,
+    "indexedGitlinks": 19,
+    "matchingIndexedGitlinks": 19,
+    "gitCheckoutsNotIndexed": [
+      "esenv",
+      "espath"
+    ],
+    "fullLicense": 16,
+    "abbreviatedLicense": 5,
+    "unavailable": 1,
+    "npmPackages": 18,
+    "dryRunPackages": 18,
+    "privatePackages": 3,
+    "heldComponents": 6
+  },
+  "components": [
+    {
+      "id": "comtool",
+      "sourceType": "git",
+      "revision": "24d89f21bb1dece47abe2ea87891cf23d49611c0",
+      "releaseVersion": null,
+      "checkout": "24d89f21bb1dece47abe2ea87891cf23d49611c0",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35823,
+        "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+        "declared": null,
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": null,
+      "holds": [],
+      "reviews": [
+        "non-npm-package-route-requires-owner-inventory",
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "24d89f21bb1dece47abe2ea87891cf23d49611c0"
+    },
+    {
+      "id": "esabi",
+      "sourceType": "git",
+      "revision": "3d089f705fe186a234c9b02e275d04819f05c17d",
+      "releaseVersion": null,
+      "checkout": "3d089f705fe186a234c9b02e275d04819f05c17d",
+      "license": {
+        "kind": "MIT",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 1094,
+        "sha256": "d699fef8b91f05371e9d5ee0d351b8fe493b83e58b92c71553e795c35a1733a3",
+        "declared": null,
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": null,
+      "holds": [],
+      "reviews": [
+        "non-npm-package-route-requires-owner-inventory",
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "3d089f705fe186a234c9b02e275d04819f05c17d"
+    },
+    {
+      "id": "esarr",
+      "sourceType": "git",
+      "revision": "7a593b95a6b521269902bc8ccd18c762ef6f81f6",
+      "releaseVersion": "1.2.0",
+      "checkout": "7a593b95a6b521269902bc8ccd18c762ef6f81f6",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "esarr",
+        "version": "1.2.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "06b19acaef4431caf1b46360ecaa0bbdbbffb3e20bd20952ef0f5ce27dbef4d6",
+        "declaredFiles": null,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 162,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "8a35794f1de6bc42e437a4e67513fdd07f0f170b3aeb0dfad48e3e73411186b0",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "7a593b95a6b521269902bc8ccd18c762ef6f81f6"
+    },
+    {
+      "id": "esb64",
+      "sourceType": "git",
+      "revision": "3eb39939b0097a4f0966cceed8bda662c5f6d611",
+      "releaseVersion": "1.3.0",
+      "checkout": "3eb39939b0097a4f0966cceed8bda662c5f6d611",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "esb64",
+        "version": "1.3.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "dea1ee37dba233294b31c447679ca61326994a063d46168c8488be8631039a21",
+        "declaredFiles": null,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 42,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "8f45bd2ed1996eda0ad7614086816504bd728224272d660282cc0060a985e3e6",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "3eb39939b0097a4f0966cceed8bda662c5f6d611"
+    },
+    {
+      "id": "eschars",
+      "sourceType": "git",
+      "revision": "b4c4a8dac32b7a062f43f49c8de8e119bf2d1f76",
+      "releaseVersion": "1.2.0",
+      "checkout": "b4c4a8dac32b7a062f43f49c8de8e119bf2d1f76",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "eschars",
+        "version": "1.2.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "41039d157c991605f7ccd137dff5196faacc4ef9eb61a56758f83ea5ff220590",
+        "declaredFiles": 35,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 26,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "412cdb0b69877720a18499c39419e76c54ebc038f4c329b8ff49c3a655e6f9a1",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "b4c4a8dac32b7a062f43f49c8de8e119bf2d1f76"
+    },
+    {
+      "id": "esdb",
+      "sourceType": "git",
+      "revision": "682201f1718a6a26ebd10edf3b37162f6d46526b",
+      "releaseVersion": null,
+      "checkout": "682201f1718a6a26ebd10edf3b37162f6d46526b",
+      "license": {
+        "kind": "MIT",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 1094,
+        "sha256": "d699fef8b91f05371e9d5ee0d351b8fe493b83e58b92c71553e795c35a1733a3",
+        "declared": null,
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": null,
+      "holds": [],
+      "reviews": [
+        "non-npm-package-route-requires-owner-inventory",
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "682201f1718a6a26ebd10edf3b37162f6d46526b"
+    },
+    {
+      "id": "esenv",
+      "sourceType": "git",
+      "revision": "5a892da4a5a65cbfd95896b3e48376312b7a26e9",
+      "releaseVersion": null,
+      "checkout": "5a892da4a5a65cbfd95896b3e48376312b7a26e9",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": false,
+        "abbreviated": true,
+        "bytes": 238,
+        "sha256": "7b5b3613d8020feb5ad6746eb77afda33a8e7da342b82061d8e9729dea8365ee",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": "GPL notice references external complete terms; full text not embedded"
+      },
+      "package": {
+        "name": "esenv",
+        "version": "0.1.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "b3765fe0835f4383872effda6fd8f55e5019d5ffdf7d8cd77103f71cff581f20",
+        "declaredFiles": null,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 14,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "f15896860bfe71ba38164acb9f7aae3282b1409b10878074904b910b98bd047b",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [
+        "full-license-text-unavailable"
+      ],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review",
+        "source-checkout-not-indexed-as-gitlink"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": null
+    },
+    {
+      "id": "esfs",
+      "sourceType": "git",
+      "revision": "8310631082ea99d3ea203f5a75f77036b37fbb54",
+      "releaseVersion": "0.2.0",
+      "checkout": "8310631082ea99d3ea203f5a75f77036b37fbb54",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": false,
+        "abbreviated": true,
+        "bytes": 232,
+        "sha256": "4092216a53640c202c8acd1756e7127a1dc002407793269aa2193e73ebcc5af2",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": "GPL notice references external complete terms; full text not embedded"
+      },
+      "package": {
+        "name": "esfs",
+        "version": "0.2.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "96558f5c13480f00209eeedae4e5a4aca35b22d3ea573e0c743de4ae0cc0b8b1",
+        "declaredFiles": 23,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 26,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "9e887746f3f26d02ea355385a07b8d6dba978d54dbff22bf255dc714ff69ec87",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [
+        "full-license-text-unavailable"
+      ],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "8310631082ea99d3ea203f5a75f77036b37fbb54"
+    },
+    {
+      "id": "eshash",
+      "sourceType": "git",
+      "revision": "9f53d2cd6fb4d9991708f2dd27d693e6293e20b2",
+      "releaseVersion": "0.2.0",
+      "checkout": "9f53d2cd6fb4d9991708f2dd27d693e6293e20b2",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": false,
+        "abbreviated": true,
+        "bytes": 234,
+        "sha256": "aa08010495d6986cd354c159841fd168686758c3ed3d5c52156eb26ec2d17af2",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": "GPL notice references external complete terms; full text not embedded"
+      },
+      "package": {
+        "name": "eshash",
+        "version": "0.2.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "8316088787798ebf2ca64b3040399ae587c1b8728f5b63a38ccd88770f32bfac",
+        "declaredFiles": 17,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 29,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "9444ad1f16eae2c4046421c714c6b59d96743de3d579ef2a58bbbd65630ad249",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [
+        "full-license-text-unavailable"
+      ],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "9f53d2cd6fb4d9991708f2dd27d693e6293e20b2"
+    },
+    {
+      "id": "eshttp",
+      "sourceType": "git",
+      "revision": "fb62b2df6c2e7bda87c9749738b7d03be3ec2a09",
+      "releaseVersion": "1.2.0",
+      "checkout": "fb62b2df6c2e7bda87c9749738b7d03be3ec2a09",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "eshttp",
+        "version": "1.2.0",
+        "license": "GPL-3.0-or-later",
+        "private": true,
+        "packageJsonSha256": "f15247edd130effaf6655b7968f15e0d77a9a0f2baa95bfc5221b9ed9ad7e320",
+        "declaredFiles": null,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 132,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "cb8e7233f8c0f8ca6547414f3456c91048c4e5f4c70e547b3b8ed9bdaaa17ff8",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "private-package-distribution-policy",
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "fb62b2df6c2e7bda87c9749738b7d03be3ec2a09"
+    },
+    {
+      "id": "eslog",
+      "sourceType": "git",
+      "revision": "1cc3fa7fffb1e0e4d281f643564c106b01ebbb38",
+      "releaseVersion": "0.2.0",
+      "checkout": "1cc3fa7fffb1e0e4d281f643564c106b01ebbb38",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": false,
+        "abbreviated": true,
+        "bytes": 260,
+        "sha256": "489a69207cbeed9f93905ebaba770f9f1cd68f0ddb23e379146bb0540a8525cb",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": "GPL notice references external complete terms; full text not embedded"
+      },
+      "package": {
+        "name": "eslog",
+        "version": "0.2.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "d7c0179a6601f63234a1228937646c5f3f5e5014778764e51ea685fb7810bb1d",
+        "declaredFiles": 22,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 22,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "ac519c16db316cf506de3b05bf45134cc8e10fe56f5230739fa0db542940cee3",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [
+        "full-license-text-unavailable"
+      ],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "1cc3fa7fffb1e0e4d281f643564c106b01ebbb38"
+    },
+    {
+      "id": "esmin",
+      "sourceType": "git",
+      "revision": "53f8b1692f1f57068c5cfdbb7388a2fddd8618ab",
+      "releaseVersion": null,
+      "checkout": "53f8b1692f1f57068c5cfdbb7388a2fddd8618ab",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "es-min",
+        "version": "1.0.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "80c93f1d27350df64bff1ab6f2c1c6660f2124be4d1b7f0eeb2b65a2bb052e2e",
+        "declaredFiles": 15,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 142,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "c76e5ee945eba4426e4bb1fa29b26468b3326e5c1d5acfda2d07aab32f969172",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "53f8b1692f1f57068c5cfdbb7388a2fddd8618ab"
+    },
+    {
+      "id": "esobf",
+      "sourceType": "workspace",
+      "revision": null,
+      "releaseVersion": null,
+      "checkout": null,
+      "license": null,
+      "package": null,
+      "holds": [
+        "component-checkout-unavailable"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eson",
+      "sourceType": "git",
+      "revision": "e3829565f4652e8b1c016f1396fa4515affb1153",
+      "releaseVersion": "1.3.0",
+      "checkout": "e3829565f4652e8b1c016f1396fa4515affb1153",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "eson",
+        "version": "1.3.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "7df16ea742bea22db05b0e89834ecd27febe54acd8a392d7e047d817430e5524",
+        "declaredFiles": null,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 89,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "8d3332eff998dd72ffe457804eb6b61ac144345da99a4e2a5c1bfa1d1fd7cb41",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "e3829565f4652e8b1c016f1396fa4515affb1153"
+    },
+    {
+      "id": "espack",
+      "sourceType": "git",
+      "revision": "a1972b3333f6bb5bcc55ffe7ab929204171ec028",
+      "releaseVersion": null,
+      "checkout": "a1972b3333f6bb5bcc55ffe7ab929204171ec028",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "espack",
+        "version": "0.5.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "ac2092ba8b1fe36d4c8b7e53e9e7f74f17a7ece8b938234538b9632c1740b13d",
+        "declaredFiles": null,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 20,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "62ec4b7e746a8ba368daf5992e330bf6b927f3e61e8512797af54392f3e8e15a",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "a1972b3333f6bb5bcc55ffe7ab929204171ec028"
+    },
+    {
+      "id": "espath",
+      "sourceType": "git",
+      "revision": "862495cbd93739ddd64033b3f9dda1cd5a7b46e5",
+      "releaseVersion": null,
+      "checkout": "862495cbd93739ddd64033b3f9dda1cd5a7b46e5",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": false,
+        "abbreviated": true,
+        "bytes": 271,
+        "sha256": "990ccdb298d399d2b85b1571dc09939a9e00ab3b36be0594170017d8dc89d8fc",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": "GPL notice references external complete terms; full text not embedded"
+      },
+      "package": {
+        "name": "espath",
+        "version": "0.1.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "75d17f28429aecad7b4fb47f39e676f04a9aefa51e1e438fbe584e4aca29363d",
+        "declaredFiles": null,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 15,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "664fc7f0acb466558b1a9fe78fadac984cb08eadde5ed4b7c510fce47d9d572c",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [
+        "full-license-text-unavailable"
+      ],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review",
+        "source-checkout-not-indexed-as-gitlink"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": null
+    },
+    {
+      "id": "esrand",
+      "sourceType": "git",
+      "revision": "d205c95e682f41599e2793998af1e29895158c4d",
+      "releaseVersion": "0.2.0",
+      "checkout": "d205c95e682f41599e2793998af1e29895158c4d",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "esrand",
+        "version": "0.2.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "7b97b40a01dd5f94dad4a5a4310cb38b8917e514926bc40cd99e5c25a657d52a",
+        "declaredFiles": 17,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 37,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "369bffa8cc93f49d1558eef4cb80bf0cf7aa860a684183f73a145cb7ae208e46",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "d205c95e682f41599e2793998af1e29895158c4d"
+    },
+    {
+      "id": "esstr",
+      "sourceType": "git",
+      "revision": "07ef6fdb368c24eeb02108c3cf01601e9a28e92b",
+      "releaseVersion": "1.3.0",
+      "checkout": "07ef6fdb368c24eeb02108c3cf01601e9a28e92b",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "esstr",
+        "version": "1.3.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "a00997183e7c5e870c955d19e69d74c888cdf8e340efe87e703624f22043ae46",
+        "declaredFiles": 50,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": true,
+        "pack": {
+          "fileCount": 46,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "8f15d5d37d5cb8c303d696db72751a6d6a7d1d705c597a278c9302747460b71e",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "dev-local-file-dependency-requires-clean-build-review",
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "07ef6fdb368c24eeb02108c3cf01601e9a28e92b"
+    },
+    {
+      "id": "estc",
+      "sourceType": "git",
+      "revision": "174a7ea9373238c4860090591d09218319d9557f",
+      "releaseVersion": null,
+      "checkout": "174a7ea9373238c4860090591d09218319d9557f",
+      "license": {
+        "kind": "MIT",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 1094,
+        "sha256": "d699fef8b91f05371e9d5ee0d351b8fe493b83e58b92c71553e795c35a1733a3",
+        "declared": "MIT",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "extendscript-toolchain",
+        "version": "0.2.0",
+        "license": "MIT",
+        "private": true,
+        "packageJsonSha256": "095416d105e7e723174e43e905da79e75ccb28f75aa91172b97dafee2e50cd9d",
+        "declaredFiles": null,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 68,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "a7183532680b901fe89a96a8b161856a208ee2f772af81a8d135f41c098f214e",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "private-package-distribution-policy",
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "174a7ea9373238c4860090591d09218319d9557f"
+    },
+    {
+      "id": "estimer",
+      "sourceType": "git",
+      "revision": "3b233200e05f55e92d27eff0a0b21d0d25dddd54",
+      "releaseVersion": null,
+      "checkout": "3b233200e05f55e92d27eff0a0b21d0d25dddd54",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "estimer",
+        "version": "1.0.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "e5ceffeaae0ea903e0e0ed560234f04198f0a83078015757f2a4e2fcc430a4d1",
+        "declaredFiles": 16,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 19,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "3a05794817fd870315eb218f3144b1a2a648bedb2482a33c099f5d4a5af6c1c4",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "3b233200e05f55e92d27eff0a0b21d0d25dddd54"
+    },
+    {
+      "id": "esuuid",
+      "sourceType": "git",
+      "revision": "1d8cbb49f53cf0dd0c8b1e63c82b4bb739f70b1d",
+      "releaseVersion": "0.2.0",
+      "checkout": "1d8cbb49f53cf0dd0c8b1e63c82b4bb739f70b1d",
+      "license": {
+        "kind": "GPL-3.0-or-later",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "declared": "GPL-3.0-or-later",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "esuuid",
+        "version": "0.2.0",
+        "license": "GPL-3.0-or-later",
+        "private": false,
+        "packageJsonSha256": "55d9a4faa6c0764d7633917197f8ea59d96ddd60dd5b3a26c84498800f2e05cb",
+        "declaredFiles": 44,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 48,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "022d1d7953398ae788c786585465883654125081f37150ca5d12f93ffcf56bd3",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "1d8cbb49f53cf0dd0c8b1e63c82b4bb739f70b1d"
+    },
+    {
+      "id": "vector-ipc",
+      "sourceType": "git",
+      "revision": "b37863e8dcb4453a1e20ffe1a27b022d269f9264",
+      "releaseVersion": null,
+      "checkout": "b37863e8dcb4453a1e20ffe1a27b022d269f9264",
+      "license": {
+        "kind": "MIT",
+        "fullText": true,
+        "abbreviated": false,
+        "bytes": 1094,
+        "sha256": "d699fef8b91f05371e9d5ee0d351b8fe493b83e58b92c71553e795c35a1733a3",
+        "declared": "MIT",
+        "matchesDeclaration": true,
+        "reason": null
+      },
+      "package": {
+        "name": "vector-ipc",
+        "version": "0.1.2",
+        "license": "MIT",
+        "private": true,
+        "packageJsonSha256": "4fc50d56a4f02221686592e3501af506ac3ad2fa9c2cd1f1d4778337286aa613",
+        "declaredFiles": null,
+        "runtimeLocalFileDependency": false,
+        "devLocalFileDependency": false,
+        "pack": {
+          "fileCount": 75,
+          "containsLicense": true,
+          "containsPackageJson": true,
+          "suspicious": [],
+          "pathsSha256": "204b984061762efaadc2946afd1ca47923e5d72708dc09db33679a09cd003a04",
+          "missingRootLicenseFromPackage": false
+        }
+      },
+      "holds": [],
+      "reviews": [
+        "private-package-distribution-policy",
+        "combined-distribution-and-third-party-notices-owner-review"
+      ],
+      "worktreeClean": true,
+      "parentGitlinkRevision": "b37863e8dcb4453a1e20ffe1a27b022d269f9264"
+    }
+  ],
+  "releaseAccepted": false,
+  "outstanding": [
+    "owner-license-and-redistribution-decision",
+    "third-party-and-native-notice-review",
+    "fresh-built-artifact-inventory",
+    "independent-unpacked-consumer-smoke",
+    "authorized-release"
+  ]
+}
