@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:essemble:schema:component-descriptor:v1",
+  "title": "ESsemble component-owned descriptor v1",
+  "description": "Owner declaration, independent of framework checkout placement, commit witness and ESPACK release payload identity. Semantic validation also checks exact source witness, typed catalog and lock.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "displayName",
+    "aliases",
+    "kind",
+    "status",
+    "source",
+    "identity",
+    "capabilities",
+    "dependencies",
+    "capabilityRefs",
+    "artifacts",
+    "verification",
+    "compatibility",
+    "license",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "kind": {
+      "$ref": "#/$defs/id"
+    },
+    "status": {
+      "enum": [
+        "stable",
+        "preview"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://[^\\s]+\\.git$"
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packageName",
+        "version",
+        "namespaces"
+      ],
+      "properties": {
+        "packageName": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "namespaces": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime",
+        "build",
+        "compose",
+        "native",
+        "optionalRuntime",
+        "validation",
+        "benchmark",
+        "prototype",
+        "integration"
+      ],
+      "properties": {
+        "runtime": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "build": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "compose": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "native": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "optionalRuntime": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "validation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "benchmark": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "prototype": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "integration": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "capabilityRefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "component",
+          "capability",
+          "lane",
+          "mode"
+        ],
+        "properties": {
+          "component": {
+            "$ref": "#/$defs/id"
+          },
+          "capability": {
+            "$ref": "#/$defs/id"
+          },
+          "lane": {
+            "enum": [
+              "runtime",
+              "build",
+              "compose",
+              "native",
+              "optionalRuntime",
+              "validation",
+              "benchmark",
+              "prototype",
+              "integration"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "required",
+              "optional"
+            ]
+          }
+        }
+      },
+      "uniqueItems": true
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "name",
+          "releaseVersion",
+          "manifestVersion",
+          "variant"
+        ],
+        "properties": {
+          "kind": {
+            "const": "espack-manifest"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.-]+\\.manifest\\.json$"
+          },
+          "releaseVersion": {
+            "$ref": "#/$defs/version"
+          },
+          "manifestVersion": {
+            "const": 2
+          },
+          "variant": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "arch"
+            ],
+            "properties": {
+              "arch": {
+                "enum": [
+                  "any",
+                  "x64",
+                  "x86",
+                  "arm64"
+                ]
+              },
+              "platform": {
+                "enum": [
+                  "any",
+                  "windows",
+                  "macos",
+                  "linux"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "uniqueItems": true
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "static",
+        "engine",
+        "benchmark",
+        "native"
+      ],
+      "properties": {
+        "static": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/script"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "engine": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/script"
+          },
+          "uniqueItems": true
+        },
+        "benchmark": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/script"
+          },
+          "uniqueItems": true
+        },
+        "native": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/script"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidencePath"
+      ],
+      "properties": {
+        "evidencePath": {
+          "$ref": "#/$defs/file"
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spdx",
+        "noticePath"
+      ],
+      "properties": {
+        "spdx": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9.+-]+$"
+        },
+        "noticePath": {
+          "$ref": "#/$defs/file"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "$ref": "#/$defs/file"
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+    },
+    "script": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9:_-]+$"
+    },
+    "file": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+    }
+  }
+}

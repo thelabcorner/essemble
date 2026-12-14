@@ -1,0 +1,87 @@
+{
+  "origin": {
+    "kind": "transition-candidate",
+    "owner": "espack",
+    "reason": "T09 schema pilot derived from pinned component package and README plus legacy catalog; owner approval pending",
+    "expires": "Before T11 metadata promotion"
+  },
+  "revision": "a1972b3333f6bb5bcc55ffe7ab929204171ec028",
+  "descriptor": {
+    "schemaVersion": 1,
+    "id": "espack",
+    "displayName": "ESPACK",
+    "aliases": [],
+    "kind": "bundle-composer",
+    "status": "stable",
+    "source": {
+      "url": "https://github.com/thelabcorner/espack.git"
+    },
+    "identity": {
+      "packageName": "espack",
+      "version": "0.5.0",
+      "namespaces": [
+        "ESPAK"
+      ]
+    },
+    "capabilities": [
+      "native-bundle",
+      "self-extraction",
+      "composition"
+    ],
+    "dependencies": {
+      "runtime": [],
+      "build": [],
+      "compose": [
+        "esb64"
+      ],
+      "native": [],
+      "optionalRuntime": [],
+      "validation": [
+        "estc",
+        "esarr",
+        "eson",
+        "esb64"
+      ],
+      "benchmark": [],
+      "prototype": [],
+      "integration": []
+    },
+    "capabilityRefs": [],
+    "artifacts": [],
+    "verification": {
+      "static": [
+        "ci:static"
+      ],
+      "engine": [
+        "verify:engine"
+      ],
+      "benchmark": [],
+      "native": []
+    },
+    "compatibility": {
+      "evidencePath": "README.md"
+    },
+    "license": {
+      "spdx": "GPL-3.0-or-later",
+      "noticePath": "LICENSE"
+    },
+    "evidence": [
+      {
+        "path": "package.json",
+        "sha256": "ac2092ba8b1fe36d4c8b7e53e9e7f74f17a7ece8b938234538b9632c1740b13d"
+      },
+      {
+        "path": "README.md",
+        "sha256": "8c63411b18428c3cdf82a75f2207ac8c2c9266bfcaa5629408cc1be498ad0629"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      },
+      {
+        "path": "espack-build.mjs",
+        "sha256": "9341d6b6a0c2f3cf30f47c876e31d465978e57f6fefdb668ddb78b31affd0c13"
+      }
+    ]
+  }
+}

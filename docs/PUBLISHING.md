@@ -111,3 +111,59 @@ Keep independently maintained components on their pinned, fetchable
 revisions, including when HEAD advances. Update exact pins only through
 explicit dependency review, compatibility verification, and a separate
 commit.
+
+
+## Candidate-only T12 inventory (not a publication gate pass)
+
+From the **isolated ESsemble checkout**, with exact component revisions available:
+
+```bash
+npm run distribution:audit:report
+npm run distribution:archives:report
+# Optional deliberately failing release-readiness assertion while holds remain:
+node scripts/audit-distribution.mjs --pack --strict
+```
+
+The first command performs an offline, **read-only npm pack dry-run with all
+lifecycle scripts disabled** for ESsemble and every component with npm metadata.
+It records the exact local Git revision, root license file length/hash and
+structural completeness check, declared npm license, `private` marker, source
+package version, npm file inventory digest, suspicious packaged paths, and
+owner-review obligations. It writes a candidate JSON receipt under
+`evidence/t12-distribution-candidate.json`. It does **not** execute package scripts,
+build releases, install dependencies, create npm tarballs, or publish anything.
+
+The receipt describes checked-out **prebuild snapshots**, not fresh release
+artifacts or complete third-party/native notice coverage. Its `releaseAccepted` field
+is always false. `--strict` returns a nonzero status while outstanding license,
+source, metadata or release-owner gates remain; it is not part of ordinary
+portable `npm run verify` until those decisions and proofs are resolved.
+
+The separate `distribution:archives:report` command creates real npm source
+archives exclusively in disposable temporary directories, offline and with
+all lifecycle scripts disabled. It validates archive tar paths and checksums,
+refuses links/traversal/case collisions, compares real included file bytes
+against source and npm's reported inventory and integrity, then destroys the
+temporary archives. Its candidate receipt is
+`evidence/t12-archive-candidate.json`. This does **not** build artifacts,
+install a consumer, prove native/third-party notice completeness, or authorize
+release. The previous dry-run report remains independently useful. This is a comparison to the **current isolated source worktree**; since ESsemble's umbrella worktree is intentionally modified, its successful byte comparison does not establish equivalence to an unmodified Git commit. The receipt records the umbrella Git HEAD and dirty/clean state separately. It also checks actual archive entry-point availability, with missing declared paths listed per package; the current source-only inventory has 12 component packages with missing main/types/exports paths and two with no entry route declared. This is expected for some no-script prebuild snapshots but is a hard hold on claiming those archive copies are ready-to-install canonical distributions.
+
+The current T12 inventory finds five independently owned GPL-3.0-or-later
+root `LICENSE` files that reference the full terms without embedding them:
+ESENV, ESPATH, ESFS, ESHASH and ESLOG. An npm package containing that short
+file is **not** evidence that the package contains the complete text.
+Any replacement/additional text belongs to the independent component owner,
+with exact downstream package verification and review; do not silently
+change licenses or version pins from the umbrella.
+
+The umbrella also has no root license and has `private: true`. ESTC,
+ESHTTP and VectorIPC have private npm metadata at their respective source
+pins. ESABI, ESDB and COMTool have non-npm distribution routes, which require
+owner-specific install/package inventories and license notices rather than an
+invented npm failure. ESOBF remains an unavailable preview/workspace source.
+A separately approved license selection, combined GPL/MIT redistribution
+review, native and third-party notice audit, independently installed fresh
+package smoke, CI/release identity proof, and explicit publication approval
+remain outstanding. See the T12 execution ledger and JSON receipt for exact
+component-by-component status.

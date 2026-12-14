@@ -1,0 +1,112 @@
+{
+  "origin": {
+    "kind": "transition-candidate",
+    "owner": "esb64",
+    "reason": "T09 schema pilot derived from pinned component package and README plus legacy catalog; owner approval pending",
+    "expires": "Before T11 metadata promotion"
+  },
+  "revision": "3eb39939b0097a4f0966cceed8bda662c5f6d611",
+  "descriptor": {
+    "schemaVersion": 1,
+    "id": "esb64",
+    "displayName": "ESB64",
+    "aliases": [
+      "es-b64"
+    ],
+    "kind": "runtime-primitive",
+    "status": "stable",
+    "source": {
+      "url": "https://github.com/thelabcorner/es-b64.git"
+    },
+    "identity": {
+      "packageName": "esb64",
+      "version": "1.3.0",
+      "namespaces": [
+        "ESB64",
+        "atob",
+        "btoa"
+      ]
+    },
+    "capabilities": [
+      "base64",
+      "utf8"
+    ],
+    "dependencies": {
+      "runtime": [],
+      "build": [
+        "estc"
+      ],
+      "compose": [
+        "espack"
+      ],
+      "native": [
+        "esabi"
+      ],
+      "optionalRuntime": [],
+      "validation": [],
+      "benchmark": [
+        "eschars"
+      ],
+      "prototype": [],
+      "integration": []
+    },
+    "capabilityRefs": [
+      {
+        "component": "esabi",
+        "capability": "externalobject-abi",
+        "lane": "native",
+        "mode": "required"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "espack-manifest",
+        "name": "ESB64.manifest.json",
+        "releaseVersion": "1.3.0",
+        "manifestVersion": 2,
+        "variant": {
+          "arch": "any"
+        }
+      }
+    ],
+    "verification": {
+      "static": [
+        "ci:static"
+      ],
+      "engine": [
+        "verify:engine"
+      ],
+      "benchmark": [
+        "benchmark"
+      ],
+      "native": [
+        "native-build"
+      ]
+    },
+    "compatibility": {
+      "evidencePath": "README.md"
+    },
+    "license": {
+      "spdx": "GPL-3.0-or-later",
+      "noticePath": "LICENSE"
+    },
+    "evidence": [
+      {
+        "path": "package.json",
+        "sha256": "dea1ee37dba233294b31c447679ca61326994a063d46168c8488be8631039a21"
+      },
+      {
+        "path": "README.md",
+        "sha256": "7a855bf0c8d6dab9f6973a2c23121061c8af4a1c7b2461be1dff03598156bf93"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      },
+      {
+        "path": "native/build.ps1",
+        "sha256": "b6e011c172fdb837be05573b6a8aca41acafdfcbef6cf122f27c04e0693a6121"
+      }
+    ]
+  }
+}

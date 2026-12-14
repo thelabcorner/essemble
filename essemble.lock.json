@@ -349,14 +349,16 @@
       "revision": null
     },
     "esenv": {
-      "sourceType": "workspace",
-      "path": "../esenv",
-      "revision": null
+      "sourceType": "git",
+      "url": "https://github.com/thelabcorner/es-env.git",
+      "branch": "main",
+      "revision": "5a892da4a5a65cbfd95896b3e48376312b7a26e9"
     },
     "espath": {
-      "sourceType": "workspace",
-      "path": "../espath",
-      "revision": null
+      "sourceType": "git",
+      "url": "https://github.com/thelabcorner/es-path.git",
+      "branch": "main",
+      "revision": "862495cbd93739ddd64033b3f9dda1cd5a7b46e5"
     },
     "esfs": {
       "sourceType": "git",

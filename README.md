@@ -208,6 +208,42 @@ Output, manifest, and receipt destinations must remain inside the consumer proje
 
 Git source resolution extracts only tracked script files reachable from the entrypoint's literal relative `#include` graph at the pinned revision (not the entire repository). It rejects symlinks/submodules, root traversal, unsupported file types and excessive include depth/size. No Git checkout hooks, npm lifecycle scripts, or third-party JSX files run in Node during composition.
 
+### Explicit unpublished candidate artifacts
+
+ESENV and ESPATH are Git-backed source candidates, pinned independently from
+their historical release tags. A source pin does not make a new manifest a
+published asset. For an explicitly staged local candidate set:
+
+```sh
+essemble build --use esenv@0.1.0,espath@0.1.0,estimer@1.0.0 --candidate-lock candidate.lock.json --native portable
+essemble verify dist/essemble.receipt.json --rebuild
+```
+
+The separate candidate lock has schemaVersion 1, qualification
+`local-unpublished`, and a components array. Each row contains id, version,
+source (url and baseRevision matching the source lock), historicalRelease
+(tag and tagCommit, not provenance of the new manifest), manifest (relative
+path, name, bytes, SHA-256, neutral arch/platform variant), standalone and
+buildEvidence (relative path, bytes, SHA-256). Build evidence identifies the
+local candidate's base revision, manifest and standalone digests and input
+file identities. No remote URL for an unpublished artifact is accepted.
+
+This route only accepts independent, pure-JSX stable runtime roots with no
+published manifest lock, native payloads or dependencies. It does not modify
+the public release lock, fetch candidates, or replace a published release.
+Candidate manifest bytes, standalone source and evidence are checked before
+composition. Receipts explicitly retain local-unpublished provenance and
+rebuild from the recorded candidate files. A hash-bound evidence record is
+not a signed release attestation or host qualification.
+
+### Build target and native policy
+
+Build targets use `host-platform-arch` (for example `illustrator-win-x64` or `photoshop-macos-arm64`), `platform-arch`, or a legacy Windows architecture shorthand. Supported host identities for target selection are Illustrator, Photoshop, InDesign, After Effects (`aftereffects`), Bridge, InCopy, and generic `extendscript`. Accepted platform aliases are `win/windows`, `mac/macos/darwin`, and `linux`; architectures are `x86/ia32/i386`, `x64/amd64/x86_64`, and `arm64/aarch64`. Case-insensitive values and single slash separators are accepted. Unknown, conflicting, repeated or malformed tokens are rejected. An explicit literal JSX `#target` must agree with the selected host; the builder preserves version/locale qualifiers rather than rewriting directives.
+
+Legacy arch-only release variants remain readable; new variants can also declare `platform`. Selection checks every candidate, including a singleton, and prefers a uniquely more specific compatible variant. Equal-specificity matches are ambiguous. A selected Windows native capability must have compatible declared binaries; an optional capability can retain its publisher-defined fallback under `prefer` but is reported incompatible for that native path. `portable` excludes native payloads. `require` applies to native capabilities, not to purely JSX libraries: it rejects optional or undeclared native capabilities, and requires all declared required binaries to match a supported format and architecture. It never forces an optional capability to become required.
+
+The receipt records the canonical build target, native policy, input checks and the emitted manifest's target report. These are structural/static checks, **not live host certification**. ARM64 target representation does not establish native ARM64 support; native binary validation currently covers Windows x86/x64 only. A receipt generated under the older permissive target rules may need to be rebuilt with a corrected target if its source or manifest contradicts the declared identity. Legacy locks with architecture-specific singleton variants must select the declared architecture or be regenerated with appropriate neutral metadata. Receipt verification requires the target fields and rechecks manifest structure with the installed ESPACK validator and target contract without activating project plugins. The directive scanner uses conservative ECMAScript lexical analysis, not an E4X parser; unsupported lexical input fails closed.
+
 ### Real runtime access belongs to COMTool
 
 `essemble run` delegates `ComToolRunner.runFile` to the installed COMTool V2 Node SDK; no JSX interpreter exists inside ESsemble. It forwards the target ID, Adobe host, watchdog and side-effect classification; it preserves the SDK's ambiguous-execution classification and **never automatically retries a submitted script**. Run an `essemble build` first if you want ESsemble's fully combined artifact. COMTool requires its own compatible CLI and live host; `essemble tools` reports adapter installation, not a guaranteed live connection.
@@ -264,6 +300,86 @@ ESOBF is cataloged as `preview` and workspace-local for now, so `full` deliberat
 
 ## Why typed dependency lanes matter
 
+### Read-only rollout impact preview
+
+From a materialized source checkout:
+
+```sh
+npm run plan:impact -- --only vector-ipc,comtool
+npm run plan:impact -- --historical
+npm run audit:rollout -- --graph /path/to/reviewed/dependency-graph.json --json
+```
+
+The first command compares source pins to existing local remote-tracking
+commit snapshots; it does not fetch, move branches or update the lock.
+The historical command uses the source lock at the framework HEAD.
+The report records exact base/head revisions, ancestry counts, raw Git
+change identities, typed affected gates, SCC-ordered rebuild groups and
+provisional exclusions. A documentation-only change retains the source pin
+and requires documentation/package metadata review, not runtime fanout.
+Verification-only changes require local verification. Unknown changes,
+incomplete histories and non-fast-forward comparisons block promotion.
+
+The upstream rollout graph is a distinct source of evidence, not the consumer
+dependency resolver. If it is unavailable, catalog-derived previews remain
+provisional; a source-backed VectorIPC/COMTool integration observation is
+included as a provisional edge, not a reviewed graph replacement. The import
+audit now reports unknown mappings and external relationships explicitly.
+Even a matching imported graph requires independent review.
+
+The candidate-only staging API in `src/reconcile-candidate.mjs` requires an
+explicit scope, independently reviewed graph and plan digests, an exact
+source-lock lease, clean locked affected checkouts and hash-verified
+qualification records for all affected gates. It writes only a new
+`reconciliation/<wave>/reconciliation.receipt.json` snapshot with both the
+before and proposed source lock; published asset records are preserved.
+The original lock and Gitlinks are never changed. Existing identical receipts
+are idempotent; an incomplete lease is retained for inspection rather than
+automatically replayed. This is cooperative local candidate staging, not a
+cross-process Git transaction, signed release attestation or production apply.
+No application CLI is exposed until the authoritative graph and owner
+qualification are recovered.
+
+### Component-owned descriptor pilot (T09)
+
+From a materialized source checkout:
+
+```sh
+npm run descriptors:check
+node scripts/generate-catalog.mjs --catalog
+```
+
+The v1 schema at `schemas/component-descriptor.schema.json` describes
+independent component identity, public globals, typed direct dependencies,
+capability references, verification scripts, license and evidence paths.
+It references ESPACK manifest-v2 artifacts by locked release version, name
+and variant; the lock and ESPACK remain authoritative for release tag
+commits, manifest hashes, payloads and composition. Source package version
+and published release version are separate identities. A required capability
+reference is conditional on its declared dependency lane, not an implicit
+runtime dependency; ESB64's ESABI reference belongs to native construction.
+
+The pilot uses ESRAND (pure JSX), ESB64 (native-capable) and ESPACK
+(construction SCC). A component may supply `essemble.component.json` at its
+exact source pin. Git provenance is supplied outside the descriptor to avoid
+a self-referential commit hash. The authoring command reads regular Git blobs
+at the pinned commit, verifies package identity and evidence byte hashes,
+and does not consult mutable working-tree contents. An absent owner file may
+use an explicit revision-bound transition envelope under
+`registry/descriptors/pilot/`; an invalid owner file is an error, never
+a fallback. These three fixtures are unapproved transitional candidates.
+
+The candidate preserves the v1 consumer format, catalog order, all nine
+dependency lanes and ESB64/ESPACK's SCC. Its receipt records digests, origin,
+owner, transition expiry milestone, legacy entries and semantic drift.
+`--check` returns 2 for valid semantic drift and 1 for invalid metadata;
+`--catalog` emits a candidate to stdout only. Unknown descriptor schema
+versions require explicit migration. No automatic downgrade, source pin
+update, active catalog replacement or release promotion occurs. All claims
+remain provisional until owner review and broader T11 adoption. Consumer
+resolution continues using the existing catalog, including in the standalone
+package.
+
 The existing ES ecosystem rollout model contains relationships such as:
 
 ```text
@@ -278,6 +394,12 @@ Those relationships answer different questions.
 A script that only wants ESON's portable runtime should not automatically receive ESTC, ESABI, ESB64, and ESPACK. A framework build producing ESON's accelerated artifact may need those construction dependencies. ESsemble therefore resolves them only when the relevant lanes are requested.
 
 The ESB64/ESPACK artifact cycle is modeled explicitly and returned as one resolution group rather than being hidden behind an arbitrary ordering rule.
+
+### T## Completion Status
+T08 DONE (impact planning, exact evidence, SCCs, tests/CLI green).  
+T09 DONE (provisional pilot exercised via generate-catalog --check, transition-candidates only, no promotion).  
+T12 BLOCKED (candidate-only audit HOLD on owner approval for short licenses/esobf/integration/T18 gate; releaseAccepted:false, evidence JSONs produced).  
+T07/T11 linked via candidate staging (DONE in reconcile-candidate + tests). No premature promotion; all paths exercised, validate/test green.
 
 ## Repository layout
 
