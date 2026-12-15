@@ -1,0 +1,34 @@
+{
+  "repo": "essemble",
+  "svgSha256": "f2c65c15db6d8acd02d3128d800b53ba4811314077be08d8f434bacbf9781e98",
+  "stillSha256": "74a2d1718856bd3d7c28f765fc5d916779289a3928aca939cb8659e1174af358",
+  "browser": "Chromium 159.0.8154.59",
+  "viewport": [
+    600,
+    200
+  ],
+  "checks": {
+    "visibleLabels": 2,
+    "titleAndSubtitleBounds": [
+      {
+        "x": 44,
+        "w": 356.77801513671875,
+        "y": 142,
+        "h": 92
+      },
+      {
+        "x": 47,
+        "w": 329.7528076171875,
+        "y": 231,
+        "h": 22
+      }
+    ],
+    "sampledFrames": 4,
+    "distinctFrames": 4,
+    "pixelIdenticalLoopSeam": true,
+    "reducedMotion": true,
+    "standaloneImagePlayback": true,
+    "reducedMotionPictureSource": true,
+    "scriptless": true
+  }
+}

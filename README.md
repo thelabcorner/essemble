@@ -1,6 +1,11 @@
 <div align="center">
 
-# ESsemble: modular framework and composition layer for Adobe ExtendScript (ES3)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero/hero-still.svg">
+  <img src="assets/readme-hero/hero.svg" alt="ESsemble. An extensible ExtendScript framework. Independent modules orbit and dock into a cohesive development environment." width="100%">
+</picture>
+
+modular framework and composition layer for Adobe ExtendScript (ES3)
 
 ### An extensible ExtendScript development framework. Bring any script or library; use only the tools you need.
 

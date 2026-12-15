@@ -1,0 +1,91 @@
+{
+  "repo": "essemble",
+  "title": "ESsemble",
+  "subtitle": "An extensible ExtendScript framework.",
+  "description": "Independent modules orbit and dock into a cohesive development environment.",
+  "versions": {
+    "sieve": "15ce4ab6d9b5021e63f156a1c1683f36158a179f",
+    "phasor": "00c45d604b15c9178000f2b9d264e4b5a2deba2d"
+  },
+  "viewBox": [
+    0,
+    0,
+    1200,
+    400
+  ],
+  "duration": 10000,
+  "fps": 16,
+  "svgSha256": "f2c65c15db6d8acd02d3128d800b53ba4811314077be08d8f434bacbf9781e98",
+  "stillSha256": "74a2d1718856bd3d7c28f765fc5d916779289a3928aca939cb8659e1174af358",
+  "sieveReport": {
+    "strategy": "hybrid",
+    "objective": "playback",
+    "width": 216,
+    "height": 156,
+    "columns": 216,
+    "rows": 156,
+    "cells": 33696,
+    "intervals": 160,
+    "sampleCount": 5425056,
+    "durationMs": 10000,
+    "fps": 16,
+    "bytes": 941589,
+    "staticCells": 26987,
+    "dynamicCells": 6709,
+    "changedCells": 26566,
+    "loopSeamCells": 0,
+    "cohorts": 2767,
+    "tracks": 253,
+    "paths": 254,
+    "geometryCopies": 32128,
+    "selectionScore": 1977877,
+    "candidateBytes": {
+      "cohorts": 967541,
+      "intervals": 787115,
+      "dyadic": 1343536,
+      "hybrid": 941589
+    },
+    "candidateMetrics": {
+      "cohorts": {
+        "bytes": 967541,
+        "tracks": 2767,
+        "paths": 2768,
+        "geometryCopies": 6709,
+        "score": 12301173
+      },
+      "intervals": {
+        "bytes": 787115,
+        "tracks": 1404,
+        "paths": 1405,
+        "geometryCopies": 16915,
+        "score": 6537899,
+        "peakVisibleTracks": 435
+      },
+      "dyadic": {
+        "bytes": 1343536,
+        "tracks": 191,
+        "paths": 192,
+        "geometryCopies": 47565,
+        "score": 2125872,
+        "peakVisibleTracks": 8
+      },
+      "hybrid": {
+        "bytes": 941589,
+        "tracks": 253,
+        "paths": 254,
+        "geometryCopies": 32128,
+        "score": 1977877,
+        "peakVisibleTracks": 31
+      }
+    },
+    "skippedCandidates": [
+      "frames"
+    ],
+    "skipReasons": {
+      "frames": "byte lower bound"
+    },
+    "frameError": "zero at sampled grid states",
+    "continuousError": "not certified"
+  },
+  "phasorReport": null
+}
