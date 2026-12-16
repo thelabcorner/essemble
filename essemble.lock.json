@@ -7,7 +7,7 @@
       "sourceType": "git",
       "url": "https://github.com/thelabcorner/estc.git",
       "branch": "main",
-      "revision": "174a7ea9373238c4860090591d09218319d9557f"
+      "revision": "861667cbd80ace5e41642cef7519167ce4c322a4"
     },
     "esabi": {
       "sourceType": "git",
@@ -283,30 +283,30 @@
       "sourceType": "git",
       "url": "https://github.com/thelabcorner/es-uuid.git",
       "branch": "main",
-      "revision": "1d8cbb49f53cf0dd0c8b1e63c82b4bb739f70b1d",
+      "revision": "e75496de7d774e89a8d7ad46d21ba7f39d089ebc",
       "release": {
-        "version": "0.2.0",
-        "tag": "v0.2.0",
-        "tagCommit": "cd652eedf02b006c1aafef98a945fa0f5365e2d5",
+        "version": "0.2.1",
+        "tag": "v0.2.1",
+        "tagCommit": "e75496de7d774e89a8d7ad46d21ba7f39d089ebc",
         "repository": "thelabcorner/es-uuid",
         "manifests": [
           {
             "name": "ESUUID.manifest.json",
-            "url": "https://github.com/thelabcorner/es-uuid/releases/download/v0.2.0/ESUUID.manifest.json",
+            "url": "https://github.com/thelabcorner/es-uuid/releases/download/v0.2.1/ESUUID.manifest.json",
             "bytes": 77143,
-            "sha256": "122837d82e4ab5efc62f6ed0e40c5fb12ccfa288904b0a40edce33cf3ad14615",
+            "sha256": "c1d7cd79abf949b1e15cf0f8a5bc14f7d753b3e2e0d3de63c0bb5ee424d3f5ba",
             "variant": {
               "arch": "any"
             },
             "manifestVersion": 2,
             "composer": {
               "name": "espack",
-              "version": "0.5.0"
+              "version": "0.5.1"
             },
             "entries": [
               {
                 "id": "esuuid",
-                "range": "=0.2.0"
+                "range": "=0.2.1"
               }
             ]
           }
@@ -323,19 +323,19 @@
       "sourceType": "git",
       "url": "https://github.com/thelabcorner/esdb.git",
       "branch": "main",
-      "revision": "682201f1718a6a26ebd10edf3b37162f6d46526b"
+      "revision": "2255984c221620f6a6b751393ee39a7e810d2a39"
     },
     "esmin": {
       "sourceType": "git",
       "url": "https://github.com/thelabcorner/es-min.git",
       "branch": "main",
-      "revision": "53f8b1692f1f57068c5cfdbb7388a2fddd8618ab"
+      "revision": "afb0da8390862044cc4f79321d5f7510567159d5"
     },
     "vector-ipc": {
       "sourceType": "git",
       "url": "https://github.com/thelabcorner/vector-ipc.git",
       "branch": "main",
-      "revision": "b37863e8dcb4453a1e20ffe1a27b022d269f9264"
+      "revision": "7dd2878a407c23a2bb0b100b5dfef44b336b8e60"
     },
     "comtool": {
       "sourceType": "git",
