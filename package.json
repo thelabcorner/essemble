@@ -1,6 +1,6 @@
 {
   "name": "essemble",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "ESsemble — modular framework and composition layer for the Adobe ExtendScript toolkit.",
   "type": "module",

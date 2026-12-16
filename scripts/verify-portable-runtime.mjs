@@ -27,6 +27,9 @@ try{
  run([npm,'install','--ignore-scripts','--no-audit','--no-fund'],install);
  const installed=join(install,'node_modules','essemble'),bin=join(installed,'bin','essemble.mjs');
  assert.ok(!existsSync(join(installed,'components')));
+ // The shipped registry must contain exactly the source lock that was audited.
+ assert.deepEqual(JSON.parse(readFileSync(join(installed,'essemble.lock.json'))),lock);
+ assert.deepEqual(JSON.parse(readFileSync(join(installed,'registry/catalog.json'))),JSON.parse(readFileSync(join(root,'registry/catalog.json'))));
  assert.ok(!existsSync(join(consumer,'.artifacts')));
  const tools={ESPACK_ROOT:join(install,'node_modules','espack'),ESTC_ROOT:join(install,'node_modules','extendscript-toolchain')};
  const invoke=(...args)=>run([bin,...args],consumer,tools);
@@ -46,7 +49,7 @@ try{
  const bad=spawnSync(process.execPath,[bin,'verify','dist/runtime.receipt.json','--rebuild'],{cwd:consumer,env:{...env,...tools},encoding:'utf8',timeout:180000});
  assert.notEqual(bad.status,0);assert.match(bad.stderr,/sha256|digest|hash|mismatch|drift/i);writeFileSync(bundle,bytes);
  invoke('verify','dist/runtime.receipt.json','--rebuild');
- const evidence={schema:1,version:JSON.parse(readFileSync(join(installed,'package.json'))).version,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),nodeVersion:process.version,packageBytes:packed.size,packageSha256:hash(join(tmp,packed.filename)),libraries:receipt.resolved.libraries.map(x=>({id:x.id,version:x.version,sha256:x.artifact.sha256})),bundleBytes:bytes.length,bundleSha256:before,manifestSha256:hash(join(consumer,'dist/runtime.manifest.json')),elapsedMs:Date.now()-start,cleanCache:true,noComponentSources:true,rebuildVerified:true,permutationVerified:true,tamperRejected:true,checkCount:verify.checks?.length??null};
+ const evidence={schema:1,version:JSON.parse(readFileSync(join(installed,'package.json'))).version,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),nodeVersion:process.version,packageBytes:packed.size,packageSha256:hash(join(tmp,packed.filename)),libraries:receipt.resolved.libraries.map(x=>({id:x.id,version:x.version,sha256:x.artifact.sha256})),bundleBytes:bytes.length,bundleSha256:before,manifestSha256:hash(join(consumer,'dist/runtime.manifest.json')),elapsedMs:Date.now()-start,cleanCache:true,noComponentSources:true,installedLockVerified:true,lockSha256:hash(join(installed,'essemble.lock.json')),sourcePins:Object.fromEntries(Object.entries(lock.components).filter(([,c])=>c.sourceType==='git').map(([id,c])=>[id,c.revision])),rebuildVerified:true,permutationVerified:true,tamperRejected:true,checkCount:verify.checks?.length??null};
  const out=resolve(root,'.artifacts','portable-release');mkdirSync(out,{recursive:true});copyFileSync(join(tmp,packed.filename),join(out,packed.filename));writeFileSync(join(out,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');copyFileSync(join(consumer,'dist/runtime.jsx'),join(out,'runtime.jsx'));copyFileSync(join(consumer,'dist/runtime.manifest.json'),join(out,'runtime.manifest.json'));
  console.log(JSON.stringify(evidence,null,2));
 }finally{rmSync(tmp,{recursive:true,force:true});}
