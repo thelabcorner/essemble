@@ -81,7 +81,7 @@ test("ESsemble delegates manifest-v2 linking to ESPACK and emits a reproducible 
             sha256: digest,
             variant: { arch: "any" },
             manifestVersion: 2,
-            composer: { name: "espack", version: "0.5.0" },
+            composer: manifest.composer,
             entries: [{ id: "app", range: "=1.0.0" }]
           }]
         }
@@ -112,7 +112,7 @@ test("ESsemble delegates manifest-v2 linking to ESPACK and emits a reproducible 
   assert.deepEqual(built.receipt.resolved.libraries.map((item) => item.id), ["app"]);
   assert.equal(built.receipt.inputs[0].tagCommit, "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb");
   assert.equal(built.receipt.linker.name, "espack");
-  assert.equal(built.receipt.linker.version, "0.5.0");
+  assert.equal(built.receipt.linker.version, manifest.composer.version);
   assert.ok((await fs.readFile(out, "utf8")).includes("$.global"));
   const consumerCache = cachedArtifactPath(tmp, digest, ".json");
   assert.deepEqual(await fs.readFile(consumerCache), manifestBytes,

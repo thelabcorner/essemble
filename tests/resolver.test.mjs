@@ -97,11 +97,11 @@ test("published and workspace runtime primitives use the correct source model an
   const published = {
     esfs: {
       url: "https://github.com/thelabcorner/es-fs.git",
-      revision: "8310631082ea99d3ea203f5a75f77036b37fbb54"
+      revision: "e878014637d279591f075e696889f547e8973eb5"
     },
     eshash: {
       url: "https://github.com/thelabcorner/es-hash.git",
-      revision: "9f53d2cd6fb4d9991708f2dd27d693e6293e20b2"
+      revision: "1ed607a820fa2462e3d321a9f02fc08c6767535a"
     }
   };
 
@@ -142,8 +142,8 @@ test("published and workspace runtime primitives use the correct source model an
       }
     );
     if (lock.components[id].release) {
-      assert.equal(lock.components[id].release.tag, "v0.2.0");
-      assert.equal(lock.components[id].release.version, "0.2.0");
+      assert.equal(lock.components[id].release.tag, "v0.2.1");
+      assert.equal(lock.components[id].release.version, "0.2.1");
       assert.match(lock.components[id].release.tagCommit, /^[0-9a-f]{40}$/);
       assert.ok(lock.components[id].release.manifests.some((manifest) =>
         manifest.entries.some((entry) => entry.id === id)
@@ -201,12 +201,12 @@ test("published and workspace runtime primitives use the correct source model an
       sourceType: "git",
       url: "https://github.com/thelabcorner/es-log.git",
       branch: "main",
-      revision: "1cc3fa7fffb1e0e4d281f643564c106b01ebbb38"
+      revision: "a26134351743028b28d22d03c8a3198b6b40064d"
     }
   );
   if (lock.components.eslog.release) {
-    assert.equal(lock.components.eslog.release.version, "0.2.0");
-    assert.equal(lock.components.eslog.release.tag, "v0.2.0");
+    assert.equal(lock.components.eslog.release.version, "0.2.1");
+    assert.equal(lock.components.eslog.release.tag, "v0.2.1");
     assert.match(lock.components.eslog.release.tagCommit, /^[0-9a-f]{40}$/);
     assert.ok(lock.components.eslog.release.manifests.some((manifest) =>
       manifest.entries.some((entry) => entry.id === "eslog")
