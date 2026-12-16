@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { normalizeComponentId } from "./catalog.mjs";
 import { inferManifestVariant } from "./target.mjs";
 import { loadEspackBackend } from "./espack-backend.mjs";
@@ -15,17 +15,17 @@ function githubSlug(url) {
   return `${match[1]}/${match[2]}`;
 }
 
-function headers() {
+function headers(url) {
   const result = {
     Accept: "application/vnd.github+json",
     "User-Agent": "ESsemble"
   };
-  if (process.env.GITHUB_TOKEN) result.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  if (process.env.GITHUB_TOKEN && new URL(url).origin === "https://api.github.com") result.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   return result;
 }
 
 async function fetchOk(url, options = {}) {
-  const response = await fetch(url, { ...options, headers: { ...headers(), ...(options.headers || {}) } });
+  const response = await fetch(url, { ...options, headers: { ...headers(url), ...(options.headers || {}) } });
   if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
   return response;
 }
@@ -49,6 +49,7 @@ export function artifactCacheDir(root) {
 }
 
 export function cachedArtifactPath(root, digest, extension = ".json") {
+  if (!/^[0-9a-f]{64}$/.test(digest) || !/^\.[a-z0-9]+$/.test(extension)) throw new Error("Invalid content-addressed cache key");
   return path.join(artifactCacheDir(root), digest.slice(0, 2), digest + extension);
 }
 
@@ -85,6 +86,7 @@ export async function discoverReleaseManifests(root, component, options = {}) {
   const versionMatch = /^v(\d+\.\d+\.\d+)$/.exec(tag);
   if (!versionMatch) throw new Error(`${component.id}: stable release tag is not v<semver>: ${tag}`);
   const version = versionMatch[1];
+  if (requestedTag && tag !== requestedTag) throw new Error("GitHub release tag mismatch: " + tag);
   if (requestedVersion && version !== requestedVersion) {
     throw new Error(`${component.id}: requested ${requestedVersion}, GitHub returned ${version}`);
   }
@@ -98,7 +100,11 @@ export async function discoverReleaseManifests(root, component, options = {}) {
   for (const asset of assets.sort((a, b) => String(a.name).localeCompare(String(b.name)))) {
     const bytes = Buffer.from(await (await fetchOk(asset.browser_download_url)).arrayBuffer());
     const digest = sha256(bytes);
+    if (!Number.isSafeInteger(asset.size) || asset.size !== bytes.length) throw new Error("Release asset size mismatch: " + asset.name);
+    if (asset.digest != null && asset.digest !== "sha256:" + digest) throw new Error("Release asset digest mismatch: " + asset.name);
     const parsed = JSON.parse(bytes.toString("utf8"));
+    const rootLibrary = parsed.libraries?.find(l => l.id === component.id);
+    if (!rootLibrary || rootLibrary.version !== version || rootLibrary.provenance?.commit !== tagCommit || githubSlug(rootLibrary.provenance?.repository).toLowerCase() !== slug.toLowerCase()) throw new Error("Release manifest provenance mismatch: " + asset.name);
     manifests.push({
       name: String(asset.name),
       url: String(asset.browser_download_url),
@@ -121,64 +127,59 @@ export async function discoverReleaseManifests(root, component, options = {}) {
   return { version, tag, tagCommit, repository: slug, manifests };
 }
 
-export async function cacheManifestArtifact(root, artifact) {
-  const destination = cachedArtifactPath(root, artifact.sha256, ".json");
-  await fs.mkdir(path.dirname(destination), { recursive: true });
-  try {
-    const existing = await fs.readFile(destination);
-    if (sha256(existing) !== artifact.sha256) {
-      throw new Error(`Cache corruption at ${destination}`);
-    }
-  } catch (error) {
-    if (error && error.code !== "ENOENT") throw error;
-    const bytes = artifact._bytes || Buffer.from(await (await fetchOk(artifact.url)).arrayBuffer());
-    const digest = sha256(bytes);
-    if (digest !== artifact.sha256) {
-      throw new Error(`Artifact SHA-256 mismatch for ${artifact.name}: expected ${artifact.sha256}, got ${digest}`);
-    }
-    await fs.writeFile(destination, bytes);
-  }
-  return destination;
+// Cache objects are immutable. Publish a fully written, verified temporary
+// file using an exclusive hard link; concurrent writers can never expose
+// partially written bytes or replace an existing object.
+async function readCacheObject(file, artifact) {
+  const stat = await fs.lstat(file);
+  if (!stat.isFile()) throw new Error("Cache object is not a regular file: " + file);
+  const bytes = await fs.readFile(file);
+  if (bytes.length !== artifact.bytes || sha256(bytes) !== artifact.sha256) throw new Error("Cached artifact mismatch: " + file);
+  return bytes;
 }
-
-export async function ensureCachedManifest(root, artifact, options = {}) {
-  const destination = cachedArtifactPath(root, artifact.sha256, ".json");
-  try {
-    const bytes = await fs.readFile(destination);
-    const digest = sha256(bytes);
-    if (digest !== artifact.sha256 || bytes.length !== artifact.bytes) {
-      throw new Error(`Cached artifact mismatch for ${artifact.name}`);
-    }
-    return destination;
-  } catch (error) {
-    if (error && error.code !== "ENOENT") throw error;
+async function prepareCacheDirectory(root, digest) {
+  let dir = path.resolve(root);
+  for (const name of [".artifacts", "sha256", digest.slice(0, 2)]) {
+    dir = path.join(dir, name);
+    try { await fs.mkdir(dir); } catch (e) { if (e?.code !== "EEXIST") throw e; }
+    if (!(await fs.lstat(dir)).isDirectory()) throw new Error("Cache directory is not a real directory: " + dir);
   }
-  // A legacy development checkout may already have this exact immutable
-  // artifact. Reuse its validated bytes without writing into a globally
-  // installed ESsemble package. All new builds cache under the consumer root.
+}
+async function publishCacheObject(root, artifact, bytes) {
+  const destination = cachedArtifactPath(root, artifact.sha256);
+  if (bytes.length !== artifact.bytes || sha256(bytes) !== artifact.sha256) throw new Error("Downloaded artifact mismatch for " + artifact.name);
+  await prepareCacheDirectory(root, artifact.sha256);
+  const temporary = destination + "." + randomUUID() + ".tmp";
+  try {
+    await fs.writeFile(temporary, bytes, { flag: "wx" });
+    try { await fs.link(temporary, destination); }
+    catch (e) { if (e?.code !== "EEXIST") throw e; }
+    await readCacheObject(destination, artifact);
+    return destination;
+  } finally { await fs.rm(temporary, { force: true }); }
+}
+export async function cacheManifestArtifact(root, artifact) {
+  const destination = cachedArtifactPath(root, artifact.sha256);
+  await prepareCacheDirectory(root, artifact.sha256);
+  try { await readCacheObject(destination, artifact); return destination; }
+  catch (e) { if (e?.code !== "ENOENT") throw e; }
+  const bytes = artifact._bytes || Buffer.from(await (await fetchOk(artifact.url)).arrayBuffer());
+  return publishCacheObject(root, artifact, bytes);
+}
+export async function ensureCachedManifest(root, artifact, options = {}) {
+  const destination = cachedArtifactPath(root, artifact.sha256);
+  await prepareCacheDirectory(root, artifact.sha256);
+  try { await readCacheObject(destination, artifact); return destination; }
+  catch (e) { if (e?.code !== "ENOENT") throw e; }
   if (options.fallbackRoot && path.resolve(options.fallbackRoot) !== path.resolve(root)) {
-    const fallback = cachedArtifactPath(options.fallbackRoot, artifact.sha256, ".json");
-    try {
-      const bytes = await fs.readFile(fallback);
-      const digest = sha256(bytes);
-      if (digest !== artifact.sha256 || bytes.length !== artifact.bytes) {
-        throw new Error(`Fallback artifact cache is corrupt: ${fallback}`);
-      }
-      await fs.mkdir(path.dirname(destination), { recursive: true });
-      await fs.writeFile(destination, bytes);
-      return destination;
-    } catch (error) {
-      if (error?.code !== "ENOENT") throw error;
-    }
+    const fallback = cachedArtifactPath(options.fallbackRoot, artifact.sha256);
+    let bytes;
+    try { bytes = await readCacheObject(fallback, artifact); }
+    catch (e) { if (e?.code !== "ENOENT") throw e; }
+    if (bytes) return publishCacheObject(root, artifact, bytes);
   }
   const bytes = Buffer.from(await (await fetchOk(artifact.url)).arrayBuffer());
-  const digest = sha256(bytes);
-  if (digest !== artifact.sha256 || bytes.length !== artifact.bytes) {
-    throw new Error(`Downloaded artifact mismatch for ${artifact.name}`);
-  }
-  await fs.mkdir(path.dirname(destination), { recursive: true });
-  await fs.writeFile(destination, bytes);
-  return destination;
+  return publishCacheObject(root, artifact, bytes);
 }
 
 export async function lockReleaseManifests(root, catalog, lock, requestedValues, options = {}) {

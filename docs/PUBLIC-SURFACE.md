@@ -1,6 +1,6 @@
 # ESsemble
 
-ESsemble is the composition layer for the ES* toolkit. It selects components, resolves their dependencies, builds one deterministic bundle, and verifies the result. It is not a runtime, compiler, or linker: ESTC checks and compiles, ESPACK composes, and COMTool executes against a live host. Version 0.2.0, the first qualified GitHub framework release. The npm package remains private and ships no root LICENSE; release publication does not grant redistribution rights.
+ESsemble is the composition layer for the ES* toolkit. It selects components, resolves their dependencies, builds one deterministic bundle, and verifies the result. It is not a runtime, compiler, or linker: ESTC checks and compiles, ESPACK composes, and COMTool executes against a live host. Version 0.2.1, the manifest-cache and release-provenance hardening update. The npm package remains private and ships no root LICENSE; release publication does not grant redistribution rights.
 
 ## Non-goals
 

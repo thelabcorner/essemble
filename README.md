@@ -12,7 +12,7 @@ modular framework and composition layer for Adobe ExtendScript (ES3)
 [![Checks](https://github.com/thelabcorner/essemble/actions/workflows/ci.yml/badge.svg)](https://github.com/thelabcorner/essemble/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-18181b?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Adobe ExtendScript](https://img.shields.io/badge/Adobe-ExtendScript%20ES3-18181b?logo=adobe&logoColor=white)](https://extendscript.docsforadobe.dev/)
-[![Status](https://img.shields.io/badge/release-v0.2.0-71717a)](#status)
+[![Status](https://img.shields.io/badge/release-v0.2.1-71717a)](#status)
 
 </div>
 
@@ -42,12 +42,12 @@ ESsemble coordinates these tools. It does not replace their compilers, linkers, 
 
 ## Install independently of the ES* source checkouts
 
-ESsemble's npm package contains its **own** framework code, CLI, registry, schemas, profiles and default release lock. It does **not** vendor ESTC, ESPACK, COMTool or any ES* library into the package. Download the framework archive from [GitHub release v0.2.0](https://github.com/thelabcorner/essemble/releases/tag/v0.2.0), or create and inspect it from a source checkout with:
+ESsemble's npm package contains its **own** framework code, CLI, registry, schemas, profiles and default release lock. It does **not** vendor ESTC, ESPACK, COMTool or any ES* library into the package. Download the framework archive from [GitHub release v0.2.1](https://github.com/thelabcorner/essemble/releases/tag/v0.2.1), or create and inspect it from a source checkout with:
 
 ```bash
 npm pack --ignore-scripts
-# Install the resulting essemble-0.2.0.tgz in a separate developer project:
-npm install --ignore-scripts ./essemble-0.2.0.tgz
+# Install the resulting essemble-0.2.1.tgz in a separate developer project:
+npm install --ignore-scripts ./essemble-0.2.1.tgz
 ```
 
 The installed package does not automatically install the independent toolchain executables. You can use the CLI to initialize a project or manage source selections before connecting any tools. For linking and compatibility checking, point ESsemble at independently installed tool roots (the paths below are illustrative):
@@ -64,9 +64,9 @@ export COMTOOL_ROOT=/opt/tools/comtool-v2
 
 On Windows, set the same variables with PowerShell's `$env:ESPACK_ROOT`, `$env:ESTC_ROOT`, and `$env:COMTOOL_ROOT` syntax, or use an explicit `COMTOOL_NODE_SDK_PATH` to a COMTool SDK `index.mjs` file. ESsemble also recognizes compatible sibling checkouts and separately installed npm tool packages. **A broken explicitly configured tool root fails closed** instead of silently running a different version. ESTC compilation additionally requires its independent dependencies to be installed.
 
-When selecting released ES* components, downloaded immutable manifests are kept in the **consumer project's** `.artifacts/sha256` directory rather than in ESsemble's installation. Reproducible receipts record the ESPACK provider and the hashes of its three core composition modules. An external non-Git ESPACK installation is not falsely labeled with ESsemble's original checkout revision. The underlying tool installations must still be available when rebuilding.
+When selecting released ES* components, downloaded immutable manifests are kept in the **consumer project's** `.artifacts/sha256` directory rather than in ESsemble's installation. Cache publication uses exclusive hard links from complete temporary files on the same filesystem (NTFS or a compatible filesystem). Concurrent first-use writers cannot publish partial bytes; corrupt existing objects and pre-planted cache directory links fail closed. Release discovery validates the asset size, GitHub digest when present, and the entry library's tag/version/repository provenance. GitHub API credentials are not forwarded to asset hosts. Reproducible receipts record the ESPACK provider and the hashes of its three core composition modules. An external non-Git ESPACK installation is not falsely labeled with ESsemble's original checkout revision. The underlying tool installations must still be available when rebuilding.
 
-The package archive is smoke-tested with raw JSX and, separately, all fourteen published runtime components. The release gate installs the packed framework and independent pinned ESPACK/ESTC sources in a temporary directory, downloads immutable manifests into an empty consumer cache, verifies deterministic rebuild and reversed input order, and rejects a modified bundle. See [release qualification](docs/RELEASE-0.2.0.md). This is a GitHub distribution, not an npm registry publication. No open-source license is granted by this release; the framework package remains private in npm metadata pending an owner-selected license.
+The package archive is smoke-tested with raw JSX and, separately, all fourteen published runtime components. The release gate installs the packed framework and independent pinned ESPACK/ESTC sources in a temporary directory, downloads immutable manifests into an empty consumer cache, verifies deterministic rebuild and reversed input order, and rejects a modified bundle. See [release qualification](docs/RELEASE-0.2.1.md). This is a GitHub distribution, not an npm registry publication. No open-source license is granted by this release; the framework package remains private in npm metadata pending an owner-selected license.
 
 ## Build your own ExtendScript project
 
@@ -335,7 +335,7 @@ For maintainers preparing the public GitHub repository, see [the publication che
 
 ## Status
 
-Version 0.2.0 is the first qualified GitHub framework release. It resolves typed ES* component dependencies, emits merged JSX/native distributions through ESPACK, validates output through ESTC, supports consumer-local sources/Git pins/custom trusted plugins, and can live-verify compatible receipts with COMTool. It is **not** yet a general TypeScript project compiler or a universal npm-style package manager; those require additional adapters, dependency manifests, tests, and security policies. Live COMTool execution requires an available compatible Adobe host.
+Version 0.2.1 hardens the manifest cache and release discovery; v0.2.0 was the first qualified GitHub framework release. It resolves typed ES* component dependencies, emits merged JSX/native distributions through ESPACK, validates output through ESTC, supports consumer-local sources/Git pins/custom trusted plugins, and can live-verify compatible receipts with COMTool. It is **not** yet a general TypeScript project compiler or a universal npm-style package manager; those require additional adapters, dependency manifests, tests, and security policies. Live COMTool execution requires an available compatible Adobe host.
 
 ## Part Of The Same Toolkit
 
