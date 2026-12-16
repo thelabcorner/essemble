@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero/hero-still.svg">
-  <img src="assets/readme-hero/hero.svg" alt="ESsemble. An extensible ExtendScript framework. Independent modules orbit and dock into a cohesive development environment." width="100%">
+  <img src="assets/readme-hero/hero.svg" alt="ESsemble. An extensible ExtendScript framework. A project selects independent script libraries. The framework resolves their dependency closure, coordinates compatibility, packaging and automation tools, and hands the resulting operation to the host." width="100%">
 </picture>
 
 modular framework and composition layer for Adobe ExtendScript (ES3)
