@@ -249,7 +249,7 @@
       "sourceType": "git",
       "url": "https://github.com/thelabcorner/es-rand.git",
       "branch": "main",
-      "revision": "d205c95e682f41599e2793998af1e29895158c4d",
+      "revision": "f37b14a71c6edb8318c53f570d6abff5b6b53106",
       "release": {
         "version": "0.2.0",
         "tag": "v0.2.0",
@@ -317,7 +317,7 @@
       "sourceType": "git",
       "url": "https://github.com/thelabcorner/es-timer.git",
       "branch": "main",
-      "revision": "3b233200e05f55e92d27eff0a0b21d0d25dddd54"
+      "revision": "d851a54fb926e65c6a93d856c16003e25e97f23a"
     },
     "esdb": {
       "sourceType": "git",
