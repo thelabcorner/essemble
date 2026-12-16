@@ -12,7 +12,7 @@ modular framework and composition layer for Adobe ExtendScript (ES3)
 [![Checks](https://github.com/thelabcorner/essemble/actions/workflows/ci.yml/badge.svg)](https://github.com/thelabcorner/essemble/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-18181b?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Adobe ExtendScript](https://img.shields.io/badge/Adobe-ExtendScript%20ES3-18181b?logo=adobe&logoColor=white)](https://extendscript.docsforadobe.dev/)
-[![Status](https://img.shields.io/badge/status-developer%20preview-71717a)](#status)
+[![Status](https://img.shields.io/badge/release-v0.2.0-71717a)](#status)
 
 </div>
 
@@ -42,7 +42,7 @@ ESsemble coordinates these tools. It does not replace their compilers, linkers, 
 
 ## Install independently of the ES* source checkouts
 
-ESsemble's npm package contains its **own** framework code, CLI, registry, schemas, profiles and default release lock. It does **not** vendor ESTC, ESPACK, COMTool or any ES* library into the package. In this unreleased checkout, create and inspect a local package archive with:
+ESsemble's npm package contains its **own** framework code, CLI, registry, schemas, profiles and default release lock. It does **not** vendor ESTC, ESPACK, COMTool or any ES* library into the package. Download the framework archive from [GitHub release v0.2.0](https://github.com/thelabcorner/essemble/releases/tag/v0.2.0), or create and inspect it from a source checkout with:
 
 ```bash
 npm pack --ignore-scripts
@@ -66,7 +66,7 @@ On Windows, set the same variables with PowerShell's `$env:ESPACK_ROOT`, `$env:E
 
 When selecting released ES* components, downloaded immutable manifests are kept in the **consumer project's** `.artifacts/sha256` directory rather than in ESsemble's installation. Reproducible receipts record the ESPACK provider and the hashes of its three core composition modules. An external non-Git ESPACK installation is not falsely labeled with ESsemble's original checkout revision. The underlying tool installations must still be available when rebuilding.
 
-The package archive is smoke-tested by unpacking it into an independent directory, invoking its CLI from an unrelated consumer project, building raw JSX with separately installed tools, and checking receipt rebuild fidelity. This is not a claim that ESsemble has been published to the public npm registry.
+The package archive is smoke-tested with raw JSX and, separately, all fourteen published runtime components. The release gate installs the packed framework and independent pinned ESPACK/ESTC sources in a temporary directory, downloads immutable manifests into an empty consumer cache, verifies deterministic rebuild and reversed input order, and rejects a modified bundle. See [release qualification](docs/RELEASE-0.2.0.md). This is a GitHub distribution, not an npm registry publication. No open-source license is granted by this release; the framework package remains private in npm metadata pending an owner-selected license.
 
 ## Build your own ExtendScript project
 
@@ -335,7 +335,7 @@ For maintainers preparing the public GitHub repository, see [the publication che
 
 ## Status
 
-This repository is an unreleased framework implementation. It resolves typed ES* component dependencies, emits merged JSX/native distributions through ESPACK, validates output through ESTC, supports consumer-local sources/Git pins/custom trusted plugins, and can live-verify compatible receipts with COMTool. It is **not** yet a general TypeScript project compiler or a universal npm-style package manager; those require additional adapters, dependency manifests, tests, and security policies. Live COMTool execution requires an available compatible Adobe host.
+Version 0.2.0 is the first qualified GitHub framework release. It resolves typed ES* component dependencies, emits merged JSX/native distributions through ESPACK, validates output through ESTC, supports consumer-local sources/Git pins/custom trusted plugins, and can live-verify compatible receipts with COMTool. It is **not** yet a general TypeScript project compiler or a universal npm-style package manager; those require additional adapters, dependency manifests, tests, and security policies. Live COMTool execution requires an available compatible Adobe host.
 
 ## Part Of The Same Toolkit
 

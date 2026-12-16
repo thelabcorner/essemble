@@ -16,6 +16,7 @@ npm run readme:check
 npm run publication:audit
 npm run publication:audit:remote
 npm pack --dry-run --ignore-scripts
+npm run verify:portable-runtime
 git status --short --branch
 ```
 
@@ -98,7 +99,7 @@ restored; a local Git commit does not prove publication.
 
 ## Licensing and follow-up releases
 
-This developer-preview checkout has no root `LICENSE` file. The owner must
+This framework checkout has no root `LICENSE` file. The owner must
 choose and add the appropriate terms before presenting the source as
 licensed open-source software; public GitHub visibility alone does not
 grant redistribution or modification rights.

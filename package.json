@@ -32,7 +32,8 @@
     "verify": "npm run validate && npm test && npm run doctor",
     "verify:engine": "node scripts/verify-engine.mjs",
     "ci:static": "npm run verify",
-    "ci:local": "npm run ci:static && npm run verify:engine"
+    "ci:local": "npm run ci:static && npm run verify:engine",
+    "verify:portable-runtime": "node scripts/verify-portable-runtime.mjs"
   },
   "dependencies": {
     "acorn": "8.15.0"
