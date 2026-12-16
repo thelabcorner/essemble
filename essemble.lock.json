@@ -317,7 +317,35 @@
       "sourceType": "git",
       "url": "https://github.com/thelabcorner/es-timer.git",
       "branch": "main",
-      "revision": "d851a54fb926e65c6a93d856c16003e25e97f23a"
+      "revision": "28a5ab41eb7ae574f64553d79acdfd1e33a3486c",
+      "release": {
+        "version": "1.0.2",
+        "tag": "v1.0.2",
+        "tagCommit": "28a5ab41eb7ae574f64553d79acdfd1e33a3486c",
+        "repository": "thelabcorner/es-timer",
+        "manifests": [
+          {
+            "name": "ESTIMER.manifest.json",
+            "url": "https://github.com/thelabcorner/es-timer/releases/download/v1.0.2/ESTIMER.manifest.json",
+            "bytes": 12282,
+            "sha256": "114e2e1d698b41e3a3ad7b63684a6549bb69bfd7ae26c439b037bf4b0f85336d",
+            "variant": {
+              "arch": "any"
+            },
+            "manifestVersion": 2,
+            "composer": {
+              "name": "espack",
+              "version": "0.5.1"
+            },
+            "entries": [
+              {
+                "id": "estimer",
+                "range": "=1.0.2"
+              }
+            ]
+          }
+        ]
+      }
     },
     "esdb": {
       "sourceType": "git",
@@ -349,14 +377,72 @@
       "revision": null
     },
     "esenv": {
-      "sourceType": "workspace",
-      "path": "../esenv",
-      "revision": null
+      "sourceType": "git",
+      "url": "https://github.com/thelabcorner/es-env.git",
+      "branch": "main",
+      "revision": "063120c456545c86565e4f652ec3383dba2f48b8",
+      "release": {
+        "version": "0.1.1",
+        "tag": "v0.1.1",
+        "tagCommit": "063120c456545c86565e4f652ec3383dba2f48b8",
+        "repository": "thelabcorner/es-env",
+        "manifests": [
+          {
+            "name": "ESENV.manifest.json",
+            "url": "https://github.com/thelabcorner/es-env/releases/download/v0.1.1/ESENV.manifest.json",
+            "bytes": 18489,
+            "sha256": "119d0cdd1e22d8cab346effd5986e6c7071171e249b210199cf06209c373e87b",
+            "variant": {
+              "arch": "any"
+            },
+            "manifestVersion": 2,
+            "composer": {
+              "name": "espack",
+              "version": "0.5.1"
+            },
+            "entries": [
+              {
+                "id": "esenv",
+                "range": "=0.1.1"
+              }
+            ]
+          }
+        ]
+      }
     },
     "espath": {
-      "sourceType": "workspace",
-      "path": "../espath",
-      "revision": null
+      "sourceType": "git",
+      "url": "https://github.com/thelabcorner/es-path.git",
+      "branch": "main",
+      "revision": "748e9518f7f8e8256866698155a4d063ae5d1c6a",
+      "release": {
+        "version": "0.1.1",
+        "tag": "v0.1.1",
+        "tagCommit": "748e9518f7f8e8256866698155a4d063ae5d1c6a",
+        "repository": "thelabcorner/es-path",
+        "manifests": [
+          {
+            "name": "ESPATH.manifest.json",
+            "url": "https://github.com/thelabcorner/es-path/releases/download/v0.1.1/ESPATH.manifest.json",
+            "bytes": 34479,
+            "sha256": "2455f5b888b25a21cdf9ddd6dbc873ffd7546ecec939a5bd608a8ac9bc5b061e",
+            "variant": {
+              "arch": "any"
+            },
+            "manifestVersion": 2,
+            "composer": {
+              "name": "espack",
+              "version": "0.5.1"
+            },
+            "entries": [
+              {
+                "id": "espath",
+                "range": "=0.1.1"
+              }
+            ]
+          }
+        ]
+      }
     },
     "esfs": {
       "sourceType": "git",

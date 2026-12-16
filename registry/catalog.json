@@ -441,7 +441,9 @@
         "build": [
           "estc"
         ],
-        "compose": [],
+        "compose": [
+          "espack"
+        ],
         "native": [],
         "optionalRuntime": [],
         "validation": [],
@@ -606,8 +608,9 @@
       "kind": "runtime-primitive",
       "status": "stable",
       "source": {
-        "type": "workspace",
-        "path": "../esenv"
+        "type": "git",
+        "url": "https://github.com/thelabcorner/es-env.git",
+        "path": "components/esenv"
       },
       "capabilities": [
         "environment-detection",
@@ -618,7 +621,9 @@
         "build": [
           "estc"
         ],
-        "compose": [],
+        "compose": [
+          "espack"
+        ],
         "native": [],
         "optionalRuntime": [],
         "validation": [],
@@ -634,8 +639,9 @@
       "kind": "runtime-primitive",
       "status": "stable",
       "source": {
-        "type": "workspace",
-        "path": "../espath"
+        "type": "git",
+        "url": "https://github.com/thelabcorner/es-path.git",
+        "path": "components/espath"
       },
       "capabilities": [
         "path-transform",
@@ -646,7 +652,9 @@
         "build": [
           "estc"
         ],
-        "compose": [],
+        "compose": [
+          "espack"
+        ],
         "native": [],
         "optionalRuntime": [],
         "validation": [],

@@ -54,7 +54,7 @@ schemaVersion:2, generatedAt, components: sourceType(git/workspace), url/branch/
 ## Profiles
 - minimal: selection:[], scopes:["runtime"]
 - runtime: selection 14 primitives, scopes runtime
-- full: selection 19 incl. workspace esenv/espath/esobf, scopes all lanes
+- full: selection 21 published components, scopes all lanes; ESOBF remains an optional workspace-only preview
 
 ## Receipt
 schemaVersion:1, tool, toolAdapters, plugins[], target, requested/closure/groups, inputs[], sources[] (with sha256/bytes/dependencies), linker (espack sourceFiles+revision), compiler (optional), resolved (libraries/payloads/accelerator/capabilities/diagnostics), verification, outputs (bundle/manifest with path/bytes/sha256). verifyReceipt enforces exact matches, rebuilds with same providers, runs ESTC on rebuilt text, checks linker modules.

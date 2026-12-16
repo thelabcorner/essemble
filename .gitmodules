@@ -55,3 +55,11 @@
 [submodule "components/eslog"]
 	path = components/eslog
 	url = https://github.com/thelabcorner/es-log.git
+
+[submodule "components/esenv"]
+	path = components/esenv
+	url = https://github.com/thelabcorner/es-env.git
+
+[submodule "components/espath"]
+	path = components/espath
+	url = https://github.com/thelabcorner/es-path.git

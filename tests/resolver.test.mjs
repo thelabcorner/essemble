@@ -75,17 +75,17 @@ test("ESFS and ESHASH composition close over ESB64/ESPACK while native construct
   }
 });
 
-test("published and workspace runtime primitives use the correct source model and typed dependency lanes", async () => {
+test("published runtime primitives use the correct source model and typed dependency lanes", async () => {
   const lock = await loadLock();
   const profiles = await loadProfiles();
   const full = profiles.find((item) => item.name === "full");
   const profile = profiles.find((item) => item.name === "runtime");
   const minimal = profiles.find((item) => item.name === "minimal");
-  const simpleIds = ["esenv", "espath"];
+  const simpleIds = ["esenv", "espath", "estimer"];
   const simpleDependencies = {
     runtime: [],
     build: ["estc"],
-    compose: [],
+    compose: ["espack"],
     native: [],
     optionalRuntime: [],
     validation: [],
@@ -156,17 +156,22 @@ test("published and workspace runtime primitives use the correct source model an
 
   for (const id of simpleIds) {
     const component = catalog.components.find((item) => item.id === id);
-    const sourcePath = `../${id}`;
-    assert.ok(component, `missing catalog entry for ${id}`);
+    const sourcePath = "components/" + id;
+    const slug = { esenv: "es-env", espath: "es-path", estimer: "es-timer" }[id];
+    const url = "https://github.com/thelabcorner/" + slug + ".git";
+    assert.ok(component);
     assert.equal(component.kind, "runtime-primitive");
     assert.equal(component.status, "stable");
-    assert.deepEqual(component.source, { type: "workspace", path: sourcePath });
+    assert.deepEqual(component.source, { type: "git", url, path: sourcePath });
     assert.deepEqual(component.dependencies, simpleDependencies);
-    assert.deepEqual(lock.components[id], {
-      sourceType: "workspace",
-      path: sourcePath,
-      revision: null
-    });
+    const pin = lock.components[id];
+    assert.equal(pin.sourceType, "git");
+    assert.equal(pin.url, url);
+    assert.equal(pin.branch, "main");
+    assert.match(pin.revision, /^[0-9a-f]{40}$/);
+    assert.equal(pin.release.tagCommit, pin.revision);
+    assert.equal(pin.release.version, id === "estimer" ? "1.0.2" : "0.1.1");
+    assert.ok(pin.release.manifests.some(m => m.entries.some(e => e.id === id)));
     assert.ok(full.selection.includes(id), `full profile is missing ${id}`);
     assert.ok(profile.selection.includes(id), `runtime profile is missing ${id}`);
     assert.ok(catalog.components.find((item) => item.id === "estc").dependencies.validation.includes(id));
